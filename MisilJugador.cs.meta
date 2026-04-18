@@ -1,0 +1,32 @@
+using UnityEngine;
+
+public class BombaEnemiga : MonoBehaviour
+{
+    public float velocidad = 4f;
+    public float tiempoVida = 8f;
+
+    void Start()
+    {
+        Destroy(gameObject, tiempoVida);
+    }
+
+    void Update()
+    {
+        transform.Translate(Vector2.down * velocidad * Time.deltaTime);
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("MisilJugador"))
+        {
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+        }
+
+        if (other.CompareTag("Player"))
+        {
+            Destroy(gameObject);
+            GameManager.instance.GameOver();
+        }
+    }
+}

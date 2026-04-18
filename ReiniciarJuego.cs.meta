@@ -1,0 +1,26 @@
+using UnityEngine;
+
+public class MisilJugador : MonoBehaviour
+{
+    public float velocidad = 10f;
+    public float tiempoVida = 4f;
+
+    void Start()
+    {
+        Destroy(gameObject, tiempoVida);
+    }
+
+    void Update()
+    {
+        transform.Translate(Vector2.up * velocidad * Time.deltaTime);
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("BombaEnemiga"))
+        {
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+        }
+    }
+}

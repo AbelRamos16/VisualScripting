@@ -1,0 +1,45 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager instance;
+
+    [Header("UI")]
+    public GameObject gameOverPanel;
+
+    private bool gameOver = false;
+
+    void Awake()
+    {
+        instance = this;
+        Time.timeScale = 1f;
+    }
+
+    void Update()
+    {
+        if (gameOver && Input.GetKeyDown(KeyCode.R))
+        {
+            ReiniciarJuego();
+        }
+    }
+
+    public void GameOver()
+    {
+        if (gameOver) return;
+
+        gameOver = true;
+        Time.timeScale = 0f;
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+        }
+    }
+
+    void ReiniciarJuego()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+}
